@@ -142,7 +142,9 @@ export async function getWorks(): Promise<Work[]> {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       .map((page: any) => {
         const props = page.properties;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const rawCredits = props.Credits?.rich_text?.map((t: any) => t.plain_text).join("") ?? "";
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const rawMedia = props.Media?.rich_text?.map((t: any) => t.plain_text).join("") ?? "";
         return {
           id: page.id,

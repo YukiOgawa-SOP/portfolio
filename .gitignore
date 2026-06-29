@@ -22,3 +22,5 @@ public/works/*.webm
 
 # Claude local settings
 .claude/settings.local.json
+
+.vercel

@@ -5,7 +5,7 @@ import About from "@/components/About";
 import Contact from "@/components/Contact";
 import { getWorks } from "@/lib/notion";
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export default async function Home() {
   const works = await getWorks();
