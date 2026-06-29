@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# env
+.env
+.env.local
+.env*.local
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+
+# large media files (host on Vimeo/YouTube instead)
+public/works/*.mp4
+public/works/*.mov
+public/works/*.webm
+
+# Claude local settings
+.claude/settings.local.json

@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$p = Get-NetTCPConnection -LocalPort 3000 -ErrorAction SilentlyContinue; if (-not $p) { Start-Process npm -ArgumentList 'run','dev' -WindowStyle Minimized }",
+            "shell": "powershell",
+            "async": true,
+            "statusMessage": "devサーバー起動中..."
+          }
+        ]
+      }
+    ]
+  }
+}
