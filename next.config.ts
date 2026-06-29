@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "notion.so" },
       { protocol: "https", hostname: "**.notion.so" },
       { protocol: "https", hostname: "app.notion.com" },
+      { protocol: "https", hostname: "res.cloudinary.com" },
     ],
   },
 };
