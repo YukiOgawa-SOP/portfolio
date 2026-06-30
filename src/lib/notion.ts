@@ -151,7 +151,8 @@ export async function getWorks(): Promise<Work[]> {
           title: props.Title?.title?.[0]?.plain_text ?? "",
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           categories: props.Category?.multi_select?.map((s: any) => s.name) ?? [],
-          description: props.Description?.rich_text?.[0]?.plain_text ?? "",
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          description: props.Description?.rich_text?.map((t: any) => t.plain_text).join("") ?? "",
           date: props.Date?.date?.start ?? "",
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           tags: props.Tags?.multi_select?.map((t: any) => t.name) ?? [],

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import Image from "next/image";
 import { Work } from "@/types";
 
@@ -18,6 +18,27 @@ function getYouTubeId(url: string): string | null {
     url.match(/youtube\.com\/watch\?v=([^&]+)/) ??
     url.match(/youtu\.be\/([^?]+)/);
   return m ? m[1] : null;
+}
+
+function parseDescription(text: string): React.ReactNode[] {
+  const linkRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s]+)/g;
+  const result: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match;
+  while ((match = linkRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) result.push(text.slice(lastIndex, match.index));
+    const href = match[2] ?? match[3];
+    const label = match[1] ?? match[3];
+    result.push(
+      <a key={match.index} href={href} target="_blank" rel="noopener noreferrer"
+        className="text-purple-400 hover:text-purple-300 underline underline-offset-2 transition-colors break-all">
+        {label}
+      </a>
+    );
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < text.length) result.push(text.slice(lastIndex));
+  return result;
 }
 
 function getVimeoId(url: string): string | null {
@@ -175,7 +196,7 @@ export default function WorkModal({ work, onClose }: Props) {
           {work.description && (
             <div>
               <h3 className="text-xs tracking-widest text-[#555] uppercase mb-2">概要</h3>
-              <p className="text-sm text-[#aaa] leading-relaxed">{work.description}</p>
+              <p className="text-sm text-[#aaa] leading-relaxed">{parseDescription(work.description)}</p>
             </div>
           )}
 
