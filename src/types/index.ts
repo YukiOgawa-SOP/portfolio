@@ -16,3 +16,8 @@ export interface Work {
   credits: Credit[];
   media: string[];
 }
+
+export type WorkSummary = Pick<
+  Work,
+  "id" | "title" | "categories" | "coverImage" | "date" | "tags"
+>;

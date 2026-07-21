@@ -1,7 +1,7 @@
-import { Work } from "@/types";
+import { WorkSummary } from "@/types";
 import WorksFilter from "./WorksFilter";
 
-export default function Works({ works }: { works: Work[] }) {
+export default function Works({ works }: { works: WorkSummary[] }) {
   return (
     <section id="works" className="py-32 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6 lg:px-20">

@@ -1,5 +1,5 @@
 import { Client } from "@notionhq/client";
-import { Work, Credit } from "@/types";
+import { Work, WorkSummary, Credit } from "@/types";
 import fs from "fs";
 import path from "path";
 
@@ -125,7 +125,40 @@ const SAMPLE_WORKS: Work[] = [
   },
 ];
 
-export async function getWorks(): Promise<Work[]> {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function mapPageToWork(page: any): Work {
+  const props = page.properties;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const rawCredits = props.Credits?.rich_text?.map((t: any) => t.plain_text).join("") ?? "";
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const rawMedia = props.Media?.rich_text?.map((t: any) => t.plain_text).join("") ?? "";
+  return {
+    id: page.id,
+    title: props.Title?.title?.[0]?.plain_text ?? "",
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    categories: props.Category?.multi_select?.map((s: any) => s.name) ?? [],
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    description: props.Description?.rich_text?.map((t: any) => t.plain_text).join("") ?? "",
+    date: props.Date?.date?.start ?? "",
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    tags: props.Tags?.multi_select?.map((t: any) => t.name) ?? [],
+    url: props["URL"]?.url ?? null,
+    coverImage:
+      props.Thumbnail?.url ??
+      (page.cover?.type === "external"
+        ? page.cover.external.url
+        : page.cover?.type === "file"
+        ? page.cover.file.url
+        : null) ??
+      localCoverImage(props.Title?.title?.[0]?.plain_text ?? ""),
+    credits: parseCredits(rawCredits),
+    media: parseMedia(rawMedia),
+  };
+}
+
+// Lightweight listing: strips description/credits/media so the grid views
+// don't ship every work's full detail payload to the client.
+export async function getWorks(): Promise<WorkSummary[]> {
   if (!process.env.NOTION_API_KEY || !process.env.NOTION_DATABASE_ID) {
     return SAMPLE_WORKS;
   }
@@ -139,40 +172,57 @@ export async function getWorks(): Promise<Work[]> {
     });
 
     const works = response.results
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      .map((page: any) => {
-        const props = page.properties;
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const rawCredits = props.Credits?.rich_text?.map((t: any) => t.plain_text).join("") ?? "";
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const rawMedia = props.Media?.rich_text?.map((t: any) => t.plain_text).join("") ?? "";
-        return {
-          id: page.id,
-          title: props.Title?.title?.[0]?.plain_text ?? "",
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          categories: props.Category?.multi_select?.map((s: any) => s.name) ?? [],
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          description: props.Description?.rich_text?.map((t: any) => t.plain_text).join("") ?? "",
-          date: props.Date?.date?.start ?? "",
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          tags: props.Tags?.multi_select?.map((t: any) => t.name) ?? [],
-          url: props["URL"]?.url ?? null,
-          coverImage:
-            props.Thumbnail?.url ??
-            (page.cover?.type === "external"
-              ? page.cover.external.url
-              : page.cover?.type === "file"
-              ? page.cover.file.url
-              : null) ??
-            localCoverImage(props.Title?.title?.[0]?.plain_text ?? ""),
-          credits: parseCredits(rawCredits),
-          media: parseMedia(rawMedia),
-        };
-      })
-      .filter((w: Work) => w.title !== "");
+      .map(mapPageToWork)
+      .filter((w: Work) => w.title !== "")
+      .map(({ id, title, categories, coverImage, date, tags }) => ({
+        id,
+        title,
+        categories,
+        coverImage,
+        date,
+        tags,
+      }));
 
     return works.length > 0 ? works : SAMPLE_WORKS;
   } catch {
     return SAMPLE_WORKS;
+  }
+}
+
+// Full detail for every VJ-tagged work, used by the /stage one-pager.
+export async function getVJWorks(): Promise<Work[]> {
+  if (!process.env.NOTION_API_KEY || !process.env.NOTION_DATABASE_ID) {
+    return SAMPLE_WORKS.filter((w) => w.categories.includes("VJ"));
+  }
+
+  const notion = new Client({ auth: process.env.NOTION_API_KEY });
+
+  try {
+    const response = await notion.databases.query({
+      database_id: process.env.NOTION_DATABASE_ID,
+      filter: { property: "Category", multi_select: { contains: "VJ" } },
+      sorts: [{ property: "Date", direction: "descending" }],
+    });
+
+    return response.results.map(mapPageToWork).filter((w: Work) => w.title !== "");
+  } catch {
+    return SAMPLE_WORKS.filter((w) => w.categories.includes("VJ"));
+  }
+}
+
+// Full detail for a single work, fetched on demand by the /works/[id] page.
+export async function getWork(id: string): Promise<Work | null> {
+  if (!process.env.NOTION_API_KEY) {
+    return SAMPLE_WORKS.find((w) => w.id === id) ?? null;
+  }
+
+  const notion = new Client({ auth: process.env.NOTION_API_KEY });
+
+  try {
+    const page = await notion.pages.retrieve({ page_id: id });
+    const work = mapPageToWork(page);
+    return work.title ? work : null;
+  } catch {
+    return null;
   }
 }

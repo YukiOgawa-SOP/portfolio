@@ -1,0 +1,258 @@
+import Image from "next/image";
+import Link from "next/link";
+import { MediaItem, parseDescription } from "@/components/Media";
+import { getVJWorks } from "@/lib/notion";
+import { Work } from "@/types";
+
+export const revalidate = 60;
+
+const TOOLS = ["Blender", "TouchDesigner", "After Effects", "Unreal Engine"];
+
+// POP YOURS 2026 のみを大規模フェス枠として扱う（本人指定）
+const MAJOR_IDS = [
+  "38a92ccd-859a-80b2-b99a-d6429dd94590", // POPYOURS MIKADO
+  "38a92ccd-859a-8055-b412-c6605be796fc", // POPYOURS「I LOVE WAKA」Stage
+];
+
+const MINOR_IDS = [
+  "38292ccd-859a-819f-90ea-ea0cb9febb22", // HEYMA & HARLEM 29th Event
+  "38292ccd-859a-8147-ade7-f6c9b88d09a2", // HEY MA 10th Party
+  "38292ccd-859a-8170-b04a-dfbca305ad3a", // DIMENSION & IYASAKA
+  "38292ccd-859a-816f-b032-feab9b33077d", // 甲田まひる HOMEPARTY VJ
+];
+
+function SectionLabel({ index, title }: { index: string; title: string }) {
+  return (
+    <div className="flex items-center gap-4 mb-10">
+      <span className="text-xs tracking-[0.3em] text-[#444] font-mono">
+        {index}
+      </span>
+      <span className="flex-1 h-px bg-[#1c1c1c]" />
+      <h2 className="text-xs tracking-widest text-[#888] uppercase">
+        {title}
+      </h2>
+    </div>
+  );
+}
+
+function FeaturedWork({ work }: { work: Work }) {
+  return (
+    <article className="border border-[#1c1c1c] rounded-2xl overflow-hidden bg-[#0d0d0d]">
+      {work.coverImage && (
+        <div className="relative aspect-video bg-[#111]">
+          <Image
+            src={work.coverImage}
+            alt={work.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 896px"
+          />
+        </div>
+      )}
+      <div className="p-8 md:p-10 space-y-6">
+        <div>
+          <h3 className="text-2xl md:text-3xl font-bold mb-2">{work.title}</h3>
+          {work.date && (
+            <p className="text-xs text-[#555]">
+              {new Date(work.date).toLocaleDateString("ja-JP", {
+                year: "numeric",
+                month: "long",
+              })}
+            </p>
+          )}
+        </div>
+
+        {work.description && (
+          <p className="text-sm md:text-base text-[#aaa] leading-relaxed whitespace-pre-line">
+            {parseDescription(work.description)}
+          </p>
+        )}
+
+        {work.media.length > 0 && <MediaItem url={work.media[0]} />}
+        {work.media.length > 1 && (
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            {work.media.slice(1).map((url, i) => (
+              <a
+                key={url}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-purple-400 hover:text-purple-300 underline underline-offset-2"
+              >
+                他の映像 {i + 2}
+              </a>
+            ))}
+          </div>
+        )}
+
+        {work.credits.filter((c) => c.role !== "Team").length > 0 && (
+          <dl className="space-y-1.5 text-sm pt-4 border-t border-[#1c1c1c]">
+            {work.credits
+              .filter((c) => c.role !== "Team")
+              .map((c, i) => (
+                <div key={i} className="flex gap-4">
+                  <dt className="text-[#555] w-28 shrink-0">{c.role}</dt>
+                  <dd className="text-[#ccc]">
+                    {c.url ? (
+                      <a
+                        href={c.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-white transition-colors underline underline-offset-2"
+                      >
+                        {c.name}
+                      </a>
+                    ) : (
+                      c.name
+                    )}
+                  </dd>
+                </div>
+              ))}
+          </dl>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function CompactWork({ work }: { work: Work }) {
+  return (
+    <Link
+      href={`/works/${work.id}`}
+      className="group block border border-[#1c1c1c] rounded-xl overflow-hidden bg-[#0d0d0d] hover:border-[#333] transition-colors"
+    >
+      {work.coverImage && (
+        <div className="relative aspect-video bg-[#111]">
+          <Image
+            src={work.coverImage}
+            alt={work.title}
+            fill
+            className="object-cover group-hover:scale-[1.03] transition-transform duration-300"
+            sizes="(max-width: 768px) 100vw, 448px"
+          />
+        </div>
+      )}
+      <div className="p-5">
+        <h3 className="text-base font-bold mb-1 group-hover:text-purple-300 transition-colors">
+          {work.title}
+        </h3>
+        {work.date && (
+          <p className="text-xs text-[#555]">
+            {new Date(work.date).toLocaleDateString("ja-JP", {
+              year: "numeric",
+              month: "long",
+            })}
+          </p>
+        )}
+      </div>
+    </Link>
+  );
+}
+
+export default async function StagePage() {
+  const works = await getVJWorks();
+  const byId = (ids: string[]) =>
+    ids.map((id) => works.find((w) => w.id === id)).filter((w): w is Work => !!w);
+
+  const major = byId(MAJOR_IDS);
+  const minor = byId(MINOR_IDS);
+
+  return (
+    <div className="min-h-screen bg-[#050505] text-[#f0f0f0]">
+      <main className="max-w-3xl mx-auto px-6">
+        {/* Cover */}
+        <header className="min-h-screen flex flex-col justify-center py-20">
+          <div className="inline-flex items-center gap-3 mb-5">
+            <span className="w-8 h-px bg-pink-400" />
+            <span className="text-xs tracking-[0.25em] text-pink-400 uppercase">
+              VJ / Stage Visual
+            </span>
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+            Yuki Ogawa
+          </h1>
+          <p className="text-sm md:text-base text-[#aaa] leading-relaxed mb-6 max-w-xl">
+            VJ / 3D CG Artist。TouchDesignerによるリアルタイム映像演出とBlenderでの3DCG制作を軸に、
+            クラブイベントから幕張メッセの大型フェスステージまで、映像演出・ステージディレクションを一貫して担当しています。
+          </p>
+
+          {major.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-6">
+              {major.map((w) => (
+                <span
+                  key={w.id}
+                  className="inline-flex items-center gap-2 text-xs text-pink-300 bg-pink-950/30 border border-pink-900/50 px-3 py-1.5 rounded-full"
+                >
+                  ★ {w.title} 出演
+                </span>
+              ))}
+            </div>
+          )}
+
+          <div className="flex flex-wrap gap-2 mb-8">
+            {TOOLS.map((t) => (
+              <span
+                key={t}
+                className="text-xs text-[#555] bg-[#161616] px-2.5 py-1 rounded"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+          <a
+            href="https://www.instagram.com/oga_1110_0120/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300 transition-colors"
+          >
+            @oga_1110_0120（Instagram）
+          </a>
+        </header>
+
+        {major.length > 0 && (
+          <section className="pb-24">
+            <SectionLabel index="01" title="フェス級ステージ実績" />
+            <div className="space-y-8">
+              {major.map((w) => (
+                <FeaturedWork key={w.id} work={w} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {minor.length > 0 && (
+          <section className="pb-24">
+            <SectionLabel index="02" title="クラブ・小中規模イベント実績" />
+            <div className="grid sm:grid-cols-2 gap-5">
+              {minor.map((w) => (
+                <CompactWork key={w.id} work={w} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Contact */}
+        <section className="pb-32">
+          <SectionLabel index="03" title="Contact" />
+          <div className="border border-[#1c1c1c] rounded-2xl bg-[#0d0d0d] p-10 md:p-14 text-center">
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-4">
+              出演・演出のご相談
+            </h2>
+            <p className="text-sm text-[#aaa] mb-8 max-w-md mx-auto leading-relaxed">
+              フェス・イベントでのVJ出演、映像演出のご依頼はお気軽にご連絡ください。
+            </p>
+            <a
+              href="mailto:yuuki0120.ogawa@gmail.com"
+              className="inline-flex items-center gap-3 bg-purple-600 hover:bg-purple-500 text-white px-8 py-4 rounded-full transition-colors duration-300 font-medium text-sm"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              yuuki0120.ogawa@gmail.com
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}

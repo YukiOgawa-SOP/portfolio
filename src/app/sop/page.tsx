@@ -2,17 +2,15 @@
 
 import { useState, useEffect } from "react";
 import WorkCard from "@/components/WorkCard";
-import WorkModal from "@/components/WorkModal";
-import { Work } from "@/types";
+import { WorkSummary } from "@/types";
 
 export default function SopPage() {
-  const [works, setWorks] = useState<Work[]>([]);
-  const [selectedWork, setSelectedWork] = useState<Work | null>(null);
+  const [works, setWorks] = useState<WorkSummary[]>([]);
 
   useEffect(() => {
     fetch("/api/works")
       .then((r) => r.json())
-      .then((data: Work[]) =>
+      .then((data: WorkSummary[]) =>
         setWorks(data.filter((w) => w.categories.includes("VJ")))
       );
   }, []);
@@ -38,11 +36,7 @@ export default function SopPage() {
         {works.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {works.map((work) => (
-              <WorkCard
-                key={work.id}
-                work={work}
-                onClick={() => setSelectedWork(work)}
-              />
+              <WorkCard key={work.id} work={work} />
             ))}
           </div>
         ) : (
@@ -51,13 +45,6 @@ export default function SopPage() {
           </div>
         )}
       </main>
-
-      {selectedWork && (
-        <WorkModal
-          work={selectedWork}
-          onClose={() => setSelectedWork(null)}
-        />
-      )}
     </div>
   );
 }

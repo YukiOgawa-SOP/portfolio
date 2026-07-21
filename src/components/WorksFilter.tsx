@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import WorkCard from "./WorkCard";
-import WorkModal from "./WorkModal";
-import { Work } from "@/types";
+import { WorkSummary } from "@/types";
 
 const CATEGORIES = [
   { key: "all", label: "All" },
@@ -15,9 +14,8 @@ const CATEGORIES = [
   { key: "3D Print", label: "3D Print" },
 ];
 
-export default function WorksFilter({ works }: { works: Work[] }) {
+export default function WorksFilter({ works }: { works: WorkSummary[] }) {
   const [active, setActive] = useState("all");
-  const [selectedWork, setSelectedWork] = useState<Work | null>(null);
 
   const filtered =
     active === "all" ? works : works.filter((w) => w.categories.includes(active));
@@ -50,24 +48,13 @@ export default function WorksFilter({ works }: { works: Work[] }) {
       {filtered.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map((work) => (
-            <WorkCard
-              key={work.id}
-              work={work}
-              onClick={() => setSelectedWork(work)}
-            />
+            <WorkCard key={work.id} work={work} />
           ))}
         </div>
       ) : (
         <div className="text-center py-24 text-[#444]">
           <p className="text-lg">No works in this category.</p>
         </div>
-      )}
-
-      {selectedWork && (
-        <WorkModal
-          work={selectedWork}
-          onClose={() => setSelectedWork(null)}
-        />
       )}
     </div>
   );

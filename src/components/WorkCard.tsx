@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Work } from "@/types";
+import Link from "next/link";
+import { WorkSummary } from "@/types";
 
 const CATEGORY_COLORS: Record<string, string> = {
   "3DCG": "text-purple-400 bg-purple-950/40",
@@ -10,18 +11,9 @@ const CATEGORY_COLORS: Record<string, string> = {
   "3D Print": "text-yellow-400 bg-yellow-950/40",
 };
 
-export default function WorkCard({
-  work,
-  onClick,
-}: {
-  work: Work;
-  onClick: () => void;
-}) {
+export default function WorkCard({ work }: { work: WorkSummary }) {
   const cardContent = (
-    <div
-      onClick={onClick}
-      className="group relative bg-[#0d0d0d] border border-[#1c1c1c] rounded-2xl overflow-hidden hover:border-purple-600/40 transition-all duration-400 cursor-pointer"
-    >
+    <div className="group relative bg-[#0d0d0d] border border-[#1c1c1c] rounded-2xl overflow-hidden hover:border-purple-600/40 transition-all duration-400 cursor-pointer">
       {/* Cover image */}
       <div className="relative aspect-video bg-[#111] overflow-hidden">
         {work.coverImage ? (
@@ -48,7 +40,7 @@ export default function WorkCard({
         {/* Hover overlay */}
         <div className="absolute inset-0 bg-black/75 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-6">
           <p className="text-sm text-white/80 text-center line-clamp-3">
-            {work.description || work.title}
+            {work.title}
           </p>
         </div>
       </div>
@@ -95,5 +87,5 @@ export default function WorkCard({
     </div>
   );
 
-  return cardContent;
+  return <Link href={`/works/${work.id}`}>{cardContent}</Link>;
 }

@@ -3,9 +3,9 @@
 import { useState, useEffect } from "react";
 
 const LINKS = [
-  { href: "#works", label: "Works" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#works", label: "Works" },
+  { href: "/#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Nav() {
@@ -27,7 +27,7 @@ export default function Nav() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-20 h-16 flex items-center justify-between">
         <a
-          href="#"
+          href="/"
           className="text-sm font-bold tracking-[0.2em] text-white hover:text-purple-400 transition-colors"
         >
           YO
