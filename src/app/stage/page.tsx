@@ -6,8 +6,6 @@ import { Work } from "@/types";
 
 export const revalidate = 60;
 
-const TOOLS = ["Blender", "TouchDesigner", "After Effects", "Unreal Engine"];
-
 // POP YOURS 2026 のみを大規模フェス枠として扱う（本人指定）
 const MAJOR_IDS = [
   "38a92ccd-859a-80b2-b99a-d6429dd94590", // POPYOURS MIKADO
@@ -23,12 +21,11 @@ const MINOR_IDS = [
 
 function SectionLabel({ index, title }: { index: string; title: string }) {
   return (
-    <div className="flex items-center gap-4 mb-10">
-      <span className="text-xs tracking-[0.3em] text-[#444] font-mono">
+    <div className="mb-10">
+      <span className="block text-xs tracking-[0.3em] text-[#444] font-mono mb-2">
         {index}
       </span>
-      <span className="flex-1 h-px bg-[#1c1c1c]" />
-      <h2 className="text-xs tracking-widest text-[#888] uppercase">
+      <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-left">
         {title}
       </h2>
     </div>
@@ -179,49 +176,52 @@ export default async function StagePage() {
             </span>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
-            Yuki Ogawa
+            VJ works
           </h1>
-          <p className="text-sm md:text-base text-[#aaa] leading-relaxed mb-6 max-w-xl">
-            VJ / 3D CG Artist。TouchDesignerによるリアルタイム映像演出とBlenderでの3DCG制作を軸に、
-            クラブイベントから幕張メッセの大型フェスステージまで、映像演出・ステージディレクションを一貫して担当しています。
+          <p className="text-sm md:text-base text-[#aaa] leading-relaxed mb-8 max-w-xl">
+            TouchDesignerによるリアルタイム映像演出とBlenderでの3DCG制作を軸に、
+            クラブイベントから大型フェスステージまで、映像演出・ステージディレクション、オペレーションを一貫して担当しています。
           </p>
 
-          {major.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-6">
-              {major.map((w) => (
-                <span
-                  key={w.id}
-                  className="inline-flex items-center gap-2 text-xs text-pink-300 bg-pink-950/30 border border-pink-900/50 px-3 py-1.5 rounded-full"
-                >
-                  ★ {w.title} 出演
-                </span>
-              ))}
-            </div>
-          )}
-
-          <div className="flex flex-wrap gap-2 mb-8">
-            {TOOLS.map((t) => (
-              <span
-                key={t}
-                className="text-xs text-[#555] bg-[#161616] px-2.5 py-1 rounded"
-              >
-                {t}
-              </span>
-            ))}
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <a
+              href="https://www.instagram.com/oga_1110_0120/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300 transition-colors"
+            >
+              @oga_1110_0120（Instagram）
+            </a>
+            <a
+              href="https://www.instagram.com/kugtap/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300 transition-colors"
+            >
+              KUGA
+            </a>
+            <a
+              href="https://www.instagram.com/wrrak81/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300 transition-colors"
+            >
+              Wrrak
+            </a>
+            <a
+              href="https://www.instagram.com/k.g0012/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300 transition-colors"
+            >
+              KG
+            </a>
           </div>
-          <a
-            href="https://www.instagram.com/oga_1110_0120/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300 transition-colors"
-          >
-            @oga_1110_0120（Instagram）
-          </a>
         </header>
 
         {major.length > 0 && (
           <section className="pb-24">
-            <SectionLabel index="01" title="フェス級ステージ実績" />
+            <SectionLabel index="01" title="フェス・ステージ実績" />
             <div className="space-y-8">
               {major.map((w) => (
                 <FeaturedWork key={w.id} work={w} />
@@ -232,7 +232,7 @@ export default async function StagePage() {
 
         {minor.length > 0 && (
           <section className="pb-24">
-            <SectionLabel index="02" title="クラブ・小中規模イベント実績" />
+            <SectionLabel index="02" title="クラブ・イベント実績" />
             <div className="grid sm:grid-cols-2 gap-5">
               {minor.map((w) => (
                 <CompactWork key={w.id} work={w} />
