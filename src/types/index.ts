@@ -4,6 +4,11 @@ export interface Credit {
   url?: string;
 }
 
+export interface MediaEntry {
+  label: string | null;
+  url: string;
+}
+
 export interface Work {
   id: string;
   title: string;
@@ -14,7 +19,7 @@ export interface Work {
   tags: string[];
   url: string | null;
   credits: Credit[];
-  media: string[];
+  media: MediaEntry[];
 }
 
 export type WorkSummary = Pick<

@@ -38,10 +38,14 @@ export function parseDescription(text: string): React.ReactNode[] {
   return result;
 }
 
-export function MediaItem({ url }: { url: string }) {
+export function MediaItem({ url, label }: { url: string; label?: string | null }) {
   const youtubeId = getYouTubeId(url);
+  const vimeoId = !youtubeId ? getVimeoId(url) : null;
+  const isVideoFile = !youtubeId && !vimeoId && /\.(mp4|webm|mov)$/i.test(url);
+
+  let embed: React.ReactNode;
   if (youtubeId) {
-    return (
+    embed = (
       <div className="aspect-video w-full">
         <iframe
           src={`https://www.youtube.com/embed/${youtubeId}`}
@@ -51,11 +55,8 @@ export function MediaItem({ url }: { url: string }) {
         />
       </div>
     );
-  }
-
-  const vimeoId = getVimeoId(url);
-  if (vimeoId) {
-    return (
+  } else if (vimeoId) {
+    embed = (
       <div className="aspect-video w-full">
         <iframe
           src={`https://player.vimeo.com/video/${vimeoId}?autoplay=1&muted=1`}
@@ -65,21 +66,28 @@ export function MediaItem({ url }: { url: string }) {
         />
       </div>
     );
-  }
-
-  if (/\.(mp4|webm|mov)$/i.test(url)) {
-    return <video src={url} controls className="w-full rounded-lg" />;
+  } else if (isVideoFile) {
+    embed = <video src={url} controls className="w-full rounded-lg" />;
+  } else {
+    embed = (
+      <div className="relative aspect-video w-full">
+        <Image
+          src={url}
+          alt=""
+          fill
+          className="object-cover rounded-lg"
+          sizes="(max-width: 768px) 100vw, 672px"
+        />
+      </div>
+    );
   }
 
   return (
-    <div className="relative aspect-video w-full">
-      <Image
-        src={url}
-        alt=""
-        fill
-        className="object-cover rounded-lg"
-        sizes="(max-width: 768px) 100vw, 672px"
-      />
+    <div>
+      {label && (
+        <p className="text-xs tracking-widest text-[#888] uppercase mb-2">{label}</p>
+      )}
+      {embed}
     </div>
   );
 }

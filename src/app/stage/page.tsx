@@ -68,21 +68,31 @@ function FeaturedWork({ work }: { work: Work }) {
           </p>
         )}
 
-        {work.media.length > 0 && <MediaItem url={work.media[0]} />}
-        {work.media.length > 1 && (
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
-            {work.media.slice(1).map((url, i) => (
-              <a
-                key={url}
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-purple-400 hover:text-purple-300 underline underline-offset-2"
-              >
-                他の映像 {i + 2}
-              </a>
+        {work.media.some((m) => m.label) ? (
+          <div className="space-y-6">
+            {work.media.map((m, i) => (
+              <MediaItem key={i} url={m.url} label={m.label} />
             ))}
           </div>
+        ) : (
+          <>
+            {work.media.length > 0 && <MediaItem url={work.media[0].url} />}
+            {work.media.length > 1 && (
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                {work.media.slice(1).map((m, i) => (
+                  <a
+                    key={m.url}
+                    href={m.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-purple-400 hover:text-purple-300 underline underline-offset-2"
+                  >
+                    他の映像 {i + 2}
+                  </a>
+                ))}
+              </div>
+            )}
+          </>
         )}
 
         {work.credits.filter((c) => c.role !== "Team").length > 0 && (

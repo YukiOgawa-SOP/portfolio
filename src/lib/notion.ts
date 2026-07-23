@@ -1,5 +1,5 @@
 import { Client } from "@notionhq/client";
-import { Work, WorkSummary, Credit } from "@/types";
+import { Work, WorkSummary, Credit, MediaEntry } from "@/types";
 import fs from "fs";
 import path from "path";
 
@@ -37,11 +37,18 @@ function parseCredits(raw: string): Credit[] {
     });
 }
 
-function parseMedia(raw: string): string[] {
+// Lines are either a bare URL, or "曲名: URL" to caption the clip on /stage.
+function parseMedia(raw: string): MediaEntry[] {
   return raw
     .split("\n")
     .map((line) => line.trim())
-    .filter((line) => line.length > 0);
+    .filter((line) => line.length > 0)
+    .map((line) => {
+      if (/^https?:\/\//i.test(line)) return { label: null, url: line };
+      const idx = line.indexOf(":");
+      if (idx === -1) return { label: null, url: line };
+      return { label: line.slice(0, idx).trim(), url: line.slice(idx + 1).trim() };
+    });
 }
 
 const SAMPLE_WORKS: Work[] = [

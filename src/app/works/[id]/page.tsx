@@ -156,8 +156,8 @@ export default async function WorkDetailPage({
             <div>
               <h3 className="text-xs tracking-widest text-[#555] uppercase mb-3">メディア</h3>
               <div className="space-y-4">
-                {work.media.map((url, i) => (
-                  <MediaItem key={i} url={url} />
+                {work.media.map((m, i) => (
+                  <MediaItem key={i} url={m.url} label={m.label} />
                 ))}
               </div>
             </div>
