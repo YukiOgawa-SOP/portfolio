@@ -216,7 +216,7 @@ export default async function StagePage() {
 
         {major.length > 0 && (
           <section className="pb-24">
-            <SectionLabel index="０１" title="フェス・ステージ実績" />
+            <SectionLabel index="01" title="フェス・ステージ実績" />
             <div className="space-y-8">
               {major.map((w) => (
                 <FeaturedWork key={w.id} work={w} />
@@ -227,7 +227,7 @@ export default async function StagePage() {
 
         {minor.length > 0 && (
           <section className="pb-24">
-            <SectionLabel index="０２" title="クラブ・イベント実績" />
+            <SectionLabel index="02" title="クラブ・イベント実績" />
             <div className="grid sm:grid-cols-2 gap-5">
               {minor.map((w) => (
                 <CompactWork key={w.id} work={w} />
@@ -238,7 +238,7 @@ export default async function StagePage() {
 
         {/* Contact */}
         <section className="pb-32">
-          <SectionLabel index="０３" title="Contact" />
+          <SectionLabel index="03" title="Contact" />
           <div className="border border-[#1c1c1c] rounded-2xl bg-[#0d0d0d] p-10 md:p-14 text-center">
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-4">
               出演・演出のご相談
