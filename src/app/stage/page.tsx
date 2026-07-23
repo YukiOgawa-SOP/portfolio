@@ -14,7 +14,6 @@ const MAJOR_IDS = [
 
 const MINOR_IDS = [
   "38292ccd-859a-819f-90ea-ea0cb9febb22", // HEYMA & HARLEM 29th Event
-  "38292ccd-859a-8147-ade7-f6c9b88d09a2", // HEY MA 10th Party
   "38292ccd-859a-8170-b04a-dfbca305ad3a", // DIMENSION & IYASAKA
   "38292ccd-859a-816f-b032-feab9b33077d", // 甲田まひる HOMEPARTY VJ
 ];
@@ -79,7 +78,7 @@ function FeaturedWork({ work }: { work: Work }) {
                     rel="noopener noreferrer"
                     className="text-purple-400 hover:text-purple-300 underline underline-offset-2"
                   >
-                    他の映像 {i + 2}
+                    映像{i + 2}
                   </a>
                 ))}
               </div>
@@ -178,6 +177,9 @@ export default async function StagePage() {
             クラブイベントから大型フェスステージまで、映像演出・ステージディレクション、オペレーションを一貫して担当しています。
           </p>
 
+          <p className="text-xs tracking-widest text-[#555] uppercase mb-2">
+            Member
+          </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <a
               href="https://www.instagram.com/kugtap/"
@@ -228,6 +230,9 @@ export default async function StagePage() {
         {minor.length > 0 && (
           <section className="pb-24">
             <SectionLabel index="02" title="クラブ・イベント実績" />
+            <p className="text-sm text-[#888] leading-relaxed mb-8 max-w-xl">
+              大型フェスのほか、都内を中心としたクラブイベントにもVJとして継続的に参加。会場の規模やジャンルに合わせて演出を組み立てています。
+            </p>
             <div className="grid sm:grid-cols-2 gap-5">
               {minor.map((w) => (
                 <CompactWork key={w.id} work={w} />
