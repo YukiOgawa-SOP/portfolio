@@ -21,14 +21,9 @@ const MINOR_IDS = [
 
 function SectionLabel({ index, title }: { index: string; title: string }) {
   return (
-    <div className="mb-10">
-      <span className="block text-xs tracking-[0.3em] text-[#444] font-mono mb-2">
-        {index}
-      </span>
-      <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-left">
-        {title}
-      </h2>
-    </div>
+    <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-left mb-10">
+      {index}-{title}
+    </h2>
   );
 }
 
@@ -185,20 +180,20 @@ export default async function StagePage() {
 
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <a
-              href="https://www.instagram.com/oga_1110_0120/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300 transition-colors"
-            >
-              @oga_1110_0120（Instagram）
-            </a>
-            <a
               href="https://www.instagram.com/kugtap/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300 transition-colors"
             >
               KUGA
+            </a>
+            <a
+              href="https://www.instagram.com/oga_1110_0120/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300 transition-colors"
+            >
+              YukiOgawa
             </a>
             <a
               href="https://www.instagram.com/wrrak81/"
@@ -221,7 +216,7 @@ export default async function StagePage() {
 
         {major.length > 0 && (
           <section className="pb-24">
-            <SectionLabel index="01" title="フェス・ステージ実績" />
+            <SectionLabel index="０１" title="フェス・ステージ実績" />
             <div className="space-y-8">
               {major.map((w) => (
                 <FeaturedWork key={w.id} work={w} />
@@ -232,7 +227,7 @@ export default async function StagePage() {
 
         {minor.length > 0 && (
           <section className="pb-24">
-            <SectionLabel index="02" title="クラブ・イベント実績" />
+            <SectionLabel index="０２" title="クラブ・イベント実績" />
             <div className="grid sm:grid-cols-2 gap-5">
               {minor.map((w) => (
                 <CompactWork key={w.id} work={w} />
@@ -243,7 +238,7 @@ export default async function StagePage() {
 
         {/* Contact */}
         <section className="pb-32">
-          <SectionLabel index="03" title="Contact" />
+          <SectionLabel index="０３" title="Contact" />
           <div className="border border-[#1c1c1c] rounded-2xl bg-[#0d0d0d] p-10 md:p-14 text-center">
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-4">
               出演・演出のご相談
