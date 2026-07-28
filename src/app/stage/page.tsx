@@ -19,6 +19,11 @@ const MINOR_IDS = [
   "38292ccd-859a-816f-b032-feab9b33077d", // 甲田まひる HOMEPARTY VJ
 ];
 
+// サムネが非16:9で他と同じcoverだと見切れる実績だけcontain表示にする
+const CONTAIN_THUMBNAIL_IDS = [
+  "38292ccd-859a-816f-b032-feab9b33077d", // 甲田まひる HOMEPARTY VJ
+];
+
 function SectionLabel({ index, title }: { index: string; title: string }) {
   return (
     <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-left mb-10">
@@ -129,7 +134,9 @@ function CompactWork({ work }: { work: Work }) {
             src={work.coverImage}
             alt={work.title}
             fill
-            className="object-cover group-hover:scale-[1.03] transition-transform duration-300"
+            className={`${
+              CONTAIN_THUMBNAIL_IDS.includes(work.id) ? "object-contain" : "object-cover"
+            } group-hover:scale-[1.03] transition-transform duration-300`}
             sizes="(max-width: 768px) 100vw, 448px"
           />
         </div>
