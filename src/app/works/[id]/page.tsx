@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
+import BackButton from "@/components/BackButton";
 import { MediaItem, parseDescription } from "@/components/Media";
 import { getWork } from "@/lib/notion";
 
@@ -32,12 +32,7 @@ export default async function WorkDetailPage({
     <div className="min-h-screen bg-[#050505] text-[#f0f0f0]">
       <Nav />
       <main className="max-w-3xl mx-auto px-6 pt-28 pb-32">
-        <Link
-          href="/#works"
-          className="inline-flex items-center gap-2 text-sm text-[#666] hover:text-white transition-colors mb-8"
-        >
-          ← Works一覧に戻る
-        </Link>
+        <BackButton />
 
         {/* Cover */}
         <div className="relative aspect-video bg-[#111] rounded-2xl overflow-hidden mb-8">
