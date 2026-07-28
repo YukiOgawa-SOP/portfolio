@@ -8,7 +8,7 @@ export default function BackButton() {
   return (
     <button
       onClick={() => router.back()}
-      className="inline-flex items-center gap-2 text-sm text-[#666] hover:text-white transition-colors mb-8"
+      className="inline-flex items-center gap-2 text-sm text-[#bbb] hover:text-white transition-colors mb-8"
     >
       ← 戻る
     </button>

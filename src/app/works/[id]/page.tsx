@@ -30,7 +30,7 @@ export default async function WorkDetailPage({
 
   return (
     <div className="min-h-screen bg-[#050505] text-[#f0f0f0]">
-      <Nav />
+      <Nav logo="SOP" />
       <main className="max-w-3xl mx-auto px-6 pt-28 pb-32">
         <BackButton />
 

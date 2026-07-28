@@ -8,7 +8,7 @@ const LINKS = [
   { href: "/#contact", label: "Contact" },
 ];
 
-export default function Nav() {
+export default function Nav({ logo = "YO" }: { logo?: string }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -30,7 +30,7 @@ export default function Nav() {
           href="/"
           className="text-sm font-bold tracking-[0.2em] text-white hover:text-purple-400 transition-colors"
         >
-          YO
+          {logo}
         </a>
         <div className="flex items-center gap-8">
           {LINKS.map(({ href, label }) => (
