@@ -13,6 +13,7 @@ const MAJOR_IDS = [
 ];
 
 const MINOR_IDS = [
+  "3ab92ccd-859a-803d-a998-f833b245e497", // THE HARVEST Bl3ACH
   "38292ccd-859a-819f-90ea-ea0cb9febb22", // HEYMA & HARLEM 29th Event
   "38292ccd-859a-8170-b04a-dfbca305ad3a", // DIMENSION & IYASAKA
   "38292ccd-859a-816f-b032-feab9b33077d", // 甲田まひる HOMEPARTY VJ
@@ -172,9 +173,9 @@ export default async function StagePage() {
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
             VJ works
           </h1>
-          <p className="text-sm md:text-base text-[#aaa] leading-relaxed mb-8 max-w-xl">
-            TouchDesignerによるリアルタイム映像演出とBlenderでの3DCG制作を軸に、
-            クラブイベントから大型フェスステージまで、映像演出・ステージディレクション、オペレーションを一貫して担当しています。
+          <p className="text-sm md:text-base text-[#c8c8c8] leading-relaxed mb-8 max-w-xl">
+            TouchDesignerによるリアルタイム映像演出、Blenderでの3DCG制作、レーザー演出を軸に、
+            クラブイベントから大型フェスステージまで、映像・レーザーを組み合わせたステージディレクション、オペレーションを一貫して担当しています。
           </p>
 
           <p className="text-xs tracking-widest text-[#555] uppercase mb-2">
@@ -230,7 +231,7 @@ export default async function StagePage() {
         {minor.length > 0 && (
           <section className="pb-24">
             <SectionLabel index="02" title="クラブ・イベント実績" />
-            <p className="text-sm text-[#888] leading-relaxed mb-8 max-w-xl">
+            <p className="text-sm text-[#c8c8c8] leading-relaxed mb-8 max-w-xl">
               大型フェスのほか、都内を中心としたクラブイベントにもVJとして継続的に参加。会場の規模やジャンルに合わせて演出を組み立てています。
             </p>
             <div className="grid sm:grid-cols-2 gap-5">
