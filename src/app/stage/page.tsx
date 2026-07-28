@@ -163,7 +163,7 @@ export default async function StagePage() {
     <div className="min-h-screen bg-[#050505] text-[#f0f0f0]">
       <main className="max-w-3xl mx-auto px-6">
         {/* Cover */}
-        <header className="min-h-screen flex flex-col justify-center py-20">
+        <header className="pt-20 pb-16">
           <div className="inline-flex items-center gap-3 mb-5">
             <span className="w-8 h-px bg-pink-400" />
             <span className="text-xs tracking-[0.25em] text-pink-400 uppercase">
