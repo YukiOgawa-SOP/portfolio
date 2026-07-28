@@ -232,7 +232,7 @@ export default async function StagePage() {
           <section className="pb-24">
             <SectionLabel index="02" title="クラブ・イベント実績" />
             <p className="text-sm text-[#c8c8c8] leading-relaxed mb-8 max-w-xl">
-              大型フェスのほか、都内を中心としたクラブイベントにもVJとして継続的に参加。会場の規模やジャンルに合わせて演出を組み立てています。
+              大型フェスのほか、都内を中心としたクラブイベントにもVJ・レーザー演出として継続的に参加。会場の規模やジャンルに合わせて、映像とレーザーを組み合わせた演出を組み立てています。
             </p>
             <div className="grid sm:grid-cols-2 gap-5">
               {minor.map((w) => (
@@ -261,6 +261,23 @@ export default async function StagePage() {
               </svg>
               yuuki0120.ogawa@gmail.com
             </a>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-6 text-sm">
+              <a
+                href="mailto:sickonpray@gmail.com"
+                className="text-purple-400 hover:text-purple-300 transition-colors"
+              >
+                sickonpray@gmail.com
+              </a>
+              <a
+                href="https://www.instagram.com/sickonpray/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-purple-400 hover:text-purple-300 transition-colors"
+              >
+                @sickonpray（Instagram）
+              </a>
+            </div>
           </div>
         </section>
       </main>
