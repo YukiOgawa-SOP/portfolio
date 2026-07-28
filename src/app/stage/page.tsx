@@ -35,7 +35,7 @@ function FeaturedWork({ work }: { work: Work }) {
             src={work.coverImage}
             alt={work.title}
             fill
-            className="object-cover"
+            className="object-contain"
             sizes="(max-width: 768px) 100vw, 896px"
           />
         </div>
