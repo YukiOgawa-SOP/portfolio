@@ -262,19 +262,27 @@ export default async function StagePage() {
               yuuki0120.ogawa@gmail.com
             </a>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-6 text-sm">
+            <div className="flex flex-wrap items-center justify-center gap-3 mt-4">
               <a
                 href="mailto:sickonpray@gmail.com"
-                className="text-purple-400 hover:text-purple-300 transition-colors"
+                className="inline-flex items-center gap-3 border border-purple-500/60 hover:bg-purple-950/30 text-purple-300 px-8 py-4 rounded-full transition-colors duration-300 font-medium text-sm"
               >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
                 sickonpray@gmail.com
               </a>
               <a
                 href="https://www.instagram.com/sickonpray/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-purple-400 hover:text-purple-300 transition-colors"
+                className="inline-flex items-center gap-3 border border-purple-500/60 hover:bg-purple-950/30 text-purple-300 px-8 py-4 rounded-full transition-colors duration-300 font-medium text-sm"
               >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="5" strokeWidth={1.5} />
+                  <circle cx="12" cy="12" r="4" strokeWidth={1.5} />
+                  <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                </svg>
                 @sickonpray（Instagram）
               </a>
             </div>
