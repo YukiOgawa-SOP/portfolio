@@ -1,19 +1,15 @@
 const SKILLS = [
   {
     category: "CG & 3D",
-    items: ["Blender", "Cinema 4D", "Houdini", "After Effects"],
+    items: ["Blender", "After Effects"],
   },
   {
     category: "VJ & Motion",
-    items: ["Resolume", "TouchDesigner", "VDMX", "MadMapper"],
+    items: ["TouchDesigner"],
   },
   {
     category: "Video Editing",
-    items: ["Premiere Pro", "DaVinci Resolve", "Final Cut Pro"],
-  },
-  {
-    category: "Web",
-    items: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    items: ["Premiere Pro"],
   },
   {
     category: "3D Print",
