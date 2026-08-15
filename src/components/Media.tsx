@@ -3,7 +3,8 @@ import Image from "next/image";
 function getYouTubeId(url: string): string | null {
   const m =
     url.match(/youtube\.com\/watch\?v=([^&]+)/) ??
-    url.match(/youtu\.be\/([^?]+)/);
+    url.match(/youtu\.be\/([^?]+)/) ??
+    url.match(/youtube\.com\/shorts\/([^?]+)/);
   return m ? m[1] : null;
 }
 
