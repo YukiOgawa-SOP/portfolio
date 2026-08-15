@@ -8,7 +8,7 @@ const LINKS = [
   { href: "/#contact", label: "Contact" },
 ];
 
-export default function Nav({ logo = "YO" }: { logo?: string }) {
+export default function Nav({ logo = "YuukiOgawa" }: { logo?: string }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
