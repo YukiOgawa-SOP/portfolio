@@ -13,7 +13,7 @@ const CATEGORY_COLORS: Record<string, string> = {
 
 export default function WorkCard({ work }: { work: WorkSummary }) {
   const cardContent = (
-    <div className="group relative bg-[#0d0d0d] border border-[#1c1c1c] rounded-2xl overflow-hidden hover:border-purple-600/40 transition-all duration-400 cursor-pointer">
+    <div className="group relative h-full flex flex-col bg-[#0d0d0d] border border-[#1c1c1c] rounded-2xl overflow-hidden hover:border-purple-600/40 transition-all duration-400 cursor-pointer">
       {/* Cover image */}
       <div className="relative aspect-video bg-[#111] overflow-hidden">
         {work.coverImage ? (
@@ -21,7 +21,7 @@ export default function WorkCard({ work }: { work: WorkSummary }) {
             src={work.coverImage}
             alt={work.title}
             fill
-            className="object-cover group-hover:scale-105 transition-transform duration-700"
+            className="object-contain group-hover:scale-105 transition-transform duration-700"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         ) : (
@@ -46,7 +46,7 @@ export default function WorkCard({ work }: { work: WorkSummary }) {
       </div>
 
       {/* Info */}
-      <div className="p-5">
+      <div className="p-5 flex-1 flex flex-col">
         <h3 className="font-semibold text-[#e8e8e8] leading-snug line-clamp-1 mb-2">
           {work.title}
         </h3>
@@ -76,7 +76,7 @@ export default function WorkCard({ work }: { work: WorkSummary }) {
         )}
 
         {work.date && (
-          <p className="text-xs text-[#444] mt-3">
+          <p className="text-xs text-[#444] mt-auto pt-3">
             {new Date(work.date).toLocaleDateString("ja-JP", {
               year: "numeric",
               month: "long",
@@ -87,5 +87,9 @@ export default function WorkCard({ work }: { work: WorkSummary }) {
     </div>
   );
 
-  return <Link href={`/works/${work.id}`}>{cardContent}</Link>;
+  return (
+    <Link href={`/works/${work.id}`} className="h-full block">
+      {cardContent}
+    </Link>
+  );
 }
