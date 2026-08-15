@@ -1,10 +1,33 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Metadata } from "next";
 import { MediaItem, parseDescription } from "@/components/Media";
 import { getVJWorks } from "@/lib/notion";
 import { Work } from "@/types";
 
 export const revalidate = 60;
+
+const STAGE_OG_IMAGE =
+  "https://res.cloudinary.com/df40mjqtw/image/upload/v1785211665/IMG_2833_bk7kqn.png";
+
+export const metadata: Metadata = {
+  title: "Yuuki Ogawa | VJ・レーザー演出",
+  description:
+    "POPYOURS出演実績のあるVJ / CGクリエイター。映像演出・レーザー演出のご依頼・ご相談はこちらから。",
+  openGraph: {
+    title: "Yuuki Ogawa | VJ・レーザー演出",
+    description: "POPYOURS出演実績のあるVJ / CGクリエイター。映像演出・レーザー演出のご依頼はこちらから。",
+    type: "website",
+    locale: "ja_JP",
+    images: [{ url: STAGE_OG_IMAGE }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Yuuki Ogawa | VJ・レーザー演出",
+    description: "POPYOURS出演実績のあるVJ / CGクリエイター。映像演出・レーザー演出のご依頼はこちらから。",
+    images: [STAGE_OG_IMAGE],
+  },
+};
 
 // POP YOURS 2026 のみを大規模フェス枠として扱う（本人指定）
 const MAJOR_IDS = [
@@ -260,16 +283,25 @@ export default async function StagePage() {
               フェス・イベントでのVJ出演、映像演出のご依頼はお気軽にご連絡ください。
             </p>
             <a
-              href="mailto:sickonpray@gmail.com"
+              href="mailto:yuuki0120.ogawa@gmail.com"
               className="inline-flex items-center gap-3 bg-purple-600 hover:bg-purple-500 text-white px-8 py-4 rounded-full transition-colors duration-300 font-medium text-sm"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              sickonpray@gmail.com
+              yuuki0120.ogawa@gmail.com
             </a>
 
             <div className="flex flex-wrap items-center justify-center gap-3 mt-4">
+              <a
+                href="mailto:sickonpray@gmail.com"
+                className="inline-flex items-center gap-3 border border-purple-500/60 hover:bg-purple-950/30 text-purple-300 px-8 py-4 rounded-full transition-colors duration-300 font-medium text-sm"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                sickonpray@gmail.com
+              </a>
               <a
                 href="https://www.instagram.com/sickonpray/"
                 target="_blank"
@@ -282,15 +314,6 @@ export default async function StagePage() {
                   <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
                 </svg>
                 @sickonpray（Instagram）
-              </a>
-              <a
-                href="mailto:yuuki0120.ogawa@gmail.com"
-                className="inline-flex items-center gap-3 border border-purple-500/60 hover:bg-purple-950/30 text-purple-300 px-8 py-4 rounded-full transition-colors duration-300 font-medium text-sm"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-                yuuki0120.ogawa@gmail.com
               </a>
             </div>
           </div>
