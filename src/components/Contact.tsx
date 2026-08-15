@@ -11,12 +11,6 @@ export default function Contact() {
           <span className="w-8 h-px bg-purple-400" />
         </div>
 
-        <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
-          Let&apos;s Create
-          <br />
-          <span className="text-gradient">Together.</span>
-        </h2>
-
         <p className="text-[#666] mb-10 max-w-md mx-auto text-lg leading-relaxed">
           お仕事のご依頼・コラボレーションのご提案は
           <br />
