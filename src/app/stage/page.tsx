@@ -303,7 +303,7 @@ export default async function StagePage() {
                 sickonpray@gmail.com
               </a>
               <a
-                href="https://www.instagram.com/sickonpray/"
+                href="https://www.instagram.com/theharvest____/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 border border-purple-500/60 hover:bg-purple-950/30 text-purple-300 px-8 py-4 rounded-full transition-colors duration-300 font-medium text-sm"
@@ -313,13 +313,13 @@ export default async function StagePage() {
                   <circle cx="12" cy="12" r="4" strokeWidth={1.5} />
                   <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
                 </svg>
-                @sickonpray（Instagram）
+                @theharvest____（Instagram）
               </a>
             </div>
 
             <Link
               href="/"
-              className="inline-block mt-6 text-xs text-[#666] hover:text-purple-300 transition-colors"
+              className="inline-block mt-8 text-sm text-[#999] hover:text-purple-300 transition-colors"
             >
               CG制作・映像編集など、VJ以外のご相談はこちら →
             </Link>
