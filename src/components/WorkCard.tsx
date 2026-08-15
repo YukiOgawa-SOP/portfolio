@@ -11,7 +11,16 @@ const CATEGORY_COLORS: Record<string, string> = {
   "3D Print": "text-yellow-400 bg-yellow-950/40",
 };
 
+// サムネが非16:9でobject-coverだと見切れる実績だけcontain表示にする
+const CONTAIN_THUMBNAIL_IDS = [
+  "38a92ccd-859a-8055-b412-c6605be796fc", // POPYOURS「I LOVE WAKA」Stage
+  "38292ccd-859a-812d-b3c2-dd3b8b39e445", // THE HARVEST vol.3
+  "38292ccd-859a-81b7-85fb-f58e63c8ee74", // MasatoHayashi「BY Your Side」
+  "38292ccd-859a-816f-b032-feab9b33077d", // 甲田まひる「HOMEPARTY」VJ
+];
+
 export default function WorkCard({ work }: { work: WorkSummary }) {
+  const isContain = CONTAIN_THUMBNAIL_IDS.includes(work.id);
   const cardContent = (
     <div className="group relative h-full flex flex-col bg-[#0d0d0d] border border-[#1c1c1c] rounded-2xl overflow-hidden hover:border-purple-600/40 transition-all duration-400 cursor-pointer">
       {/* Cover image */}
@@ -21,7 +30,7 @@ export default function WorkCard({ work }: { work: WorkSummary }) {
             src={work.coverImage}
             alt={work.title}
             fill
-            className="object-contain group-hover:scale-105 transition-transform duration-700"
+            className={`${isContain ? "object-contain" : "object-cover"} group-hover:scale-105 transition-transform duration-700`}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         ) : (
