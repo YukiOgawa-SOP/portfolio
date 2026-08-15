@@ -12,6 +12,11 @@ function getVimeoId(url: string): string | null {
   return m ? m[1] : null;
 }
 
+function getInstagramPath(url: string): string | null {
+  const m = url.match(/instagram\.com\/(reel|p|tv)\/([^/?]+)/);
+  return m ? `${m[1]}/${m[2]}` : null;
+}
+
 export function parseDescription(text: string): React.ReactNode[] {
   const linkRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s]+)/g;
   const result: React.ReactNode[] = [];
@@ -41,7 +46,9 @@ export function parseDescription(text: string): React.ReactNode[] {
 export function MediaItem({ url, label }: { url: string; label?: string | null }) {
   const youtubeId = getYouTubeId(url);
   const vimeoId = !youtubeId ? getVimeoId(url) : null;
-  const isVideoFile = !youtubeId && !vimeoId && /\.(mp4|webm|mov)$/i.test(url);
+  const instagramPath = !youtubeId && !vimeoId ? getInstagramPath(url) : null;
+  const isVideoFile =
+    !youtubeId && !vimeoId && !instagramPath && /\.(mp4|webm|mov)$/i.test(url);
 
   let embed: React.ReactNode;
   if (youtubeId) {
@@ -62,6 +69,17 @@ export function MediaItem({ url, label }: { url: string; label?: string | null }
           src={`https://player.vimeo.com/video/${vimeoId}?autoplay=1&muted=1`}
           className="w-full h-full rounded-lg"
           allow="autoplay; fullscreen; picture-in-picture"
+          allowFullScreen
+        />
+      </div>
+    );
+  } else if (instagramPath) {
+    embed = (
+      <div className="aspect-[9/16] w-full max-w-sm mx-auto">
+        <iframe
+          src={`https://www.instagram.com/${instagramPath}/embed`}
+          className="w-full h-full rounded-lg"
+          allow="autoplay; encrypted-media"
           allowFullScreen
         />
       </div>
