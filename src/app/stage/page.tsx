@@ -316,6 +316,13 @@ export default async function StagePage() {
                 @sickonpray（Instagram）
               </a>
             </div>
+
+            <Link
+              href="/"
+              className="inline-block mt-6 text-xs text-[#666] hover:text-purple-300 transition-colors"
+            >
+              CG制作・映像編集など、VJ以外のご相談はこちら →
+            </Link>
           </div>
         </section>
       </main>
