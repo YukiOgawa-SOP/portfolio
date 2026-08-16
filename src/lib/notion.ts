@@ -176,7 +176,7 @@ export async function getWorks(): Promise<WorkSummary[]> {
     const response = await notion.databases.query({
       database_id: process.env.NOTION_DATABASE_ID,
       filter: { property: "公開する", checkbox: { equals: true } },
-      sorts: [{ property: "Date", direction: "descending" }],
+      sorts: [{ property: "表示順", direction: "ascending" }],
     });
 
     const works = response.results
