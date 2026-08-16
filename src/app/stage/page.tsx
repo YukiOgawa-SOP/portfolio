@@ -282,22 +282,21 @@ export default async function StagePage() {
             <p className="text-sm text-[#aaa] mb-8 max-w-md mx-auto leading-relaxed">
               フェス・イベントでのVJ出演、映像演出のご依頼はお気軽にご連絡ください。
             </p>
-            <a
-              href="mailto:yuuki0120.ogawa@gmail.com"
-              className="inline-flex items-center gap-3 bg-purple-600 hover:bg-purple-500 text-white px-8 py-4 rounded-full transition-colors duration-300 font-medium text-sm"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              yuuki0120.ogawa@gmail.com
-            </a>
-
-            <div className="flex flex-wrap items-center justify-center gap-3 mt-4">
+            <div className="flex flex-col items-center gap-3">
+              <a
+                href="mailto:yuuki0120.ogawa@gmail.com"
+                className="inline-flex items-center justify-center gap-3 w-full max-w-xs bg-purple-600 hover:bg-purple-500 text-white px-8 py-4 rounded-full transition-colors duration-300 font-medium text-sm"
+              >
+                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                yuuki0120.ogawa@gmail.com
+              </a>
               <a
                 href="mailto:sickonpray@gmail.com"
-                className="inline-flex items-center gap-3 border border-purple-500/60 hover:bg-purple-950/30 text-purple-300 px-8 py-4 rounded-full transition-colors duration-300 font-medium text-sm"
+                className="inline-flex items-center justify-center gap-3 w-full max-w-xs border border-purple-500/60 hover:bg-purple-950/30 text-purple-300 px-8 py-4 rounded-full transition-colors duration-300 font-medium text-sm"
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
                 sickonpray@gmail.com
@@ -306,9 +305,9 @@ export default async function StagePage() {
                 href="https://www.instagram.com/theharvest____/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 border border-purple-500/60 hover:bg-purple-950/30 text-purple-300 px-8 py-4 rounded-full transition-colors duration-300 font-medium text-sm"
+                className="inline-flex items-center justify-center gap-3 w-full max-w-xs border border-purple-500/60 hover:bg-purple-950/30 text-purple-300 px-8 py-4 rounded-full transition-colors duration-300 font-medium text-sm"
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <rect x="3" y="3" width="18" height="18" rx="5" strokeWidth={1.5} />
                   <circle cx="12" cy="12" r="4" strokeWidth={1.5} />
                   <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
@@ -319,7 +318,7 @@ export default async function StagePage() {
 
             <Link
               href="/"
-              className="inline-block mt-8 text-sm text-[#999] hover:text-purple-300 transition-colors"
+              className="inline-block mt-8 pt-6 border-t border-[#1c1c1c] text-base text-[#ccc] hover:text-purple-300 transition-colors"
             >
               CG制作・映像編集など、VJ以外のご相談はこちら →
             </Link>
