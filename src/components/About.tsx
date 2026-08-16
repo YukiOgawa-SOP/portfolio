@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const SKILLS = [
   {
     category: "CG & 3D",
@@ -46,6 +48,15 @@ export default function About() {
                 <path fillRule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-2.079 3.791-5.044 3.791-8.876C20.04 5.595 16.27 2 12 2S3.96 5.595 3.96 10.447c0 3.832 1.847 6.797 3.791 8.876a19.58 19.58 0 002.684 2.282 16.975 16.975 0 001.144.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clipRule="evenodd" />
               </svg>
               Tokyo, Japan
+            </div>
+
+            <div>
+              <Link
+                href="/stage"
+                className="inline-flex items-center gap-1.5 mt-4 text-sm text-[#666] hover:text-purple-300 transition-colors"
+              >
+                フェス・イベントでのVJ出演のご依頼はこちら →
+              </Link>
             </div>
           </div>
 

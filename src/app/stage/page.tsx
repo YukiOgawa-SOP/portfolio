@@ -191,9 +191,17 @@ export default async function StagePage() {
 
   return (
     <div className="min-h-screen bg-[#050505] text-[#f0f0f0]">
+      <div className="max-w-3xl mx-auto px-6 pt-6">
+        <Link
+          href="/"
+          className="text-sm font-bold tracking-[0.2em] text-white hover:text-purple-400 transition-colors"
+        >
+          YuukiOgawa
+        </Link>
+      </div>
       <main className="max-w-3xl mx-auto px-6">
         {/* Cover */}
-        <header className="pt-20 pb-16">
+        <header className="pt-8 pb-16">
           <div className="inline-flex items-center gap-3 mb-5">
             <span className="w-8 h-px bg-pink-400" />
             <span className="text-xs tracking-[0.25em] text-pink-400 uppercase">
