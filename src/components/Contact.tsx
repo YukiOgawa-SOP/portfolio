@@ -30,7 +30,7 @@ export default function Contact() {
 
       {/* Footer */}
       <div className="max-w-7xl mx-auto px-6 lg:px-20 mt-24 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-[#444]">
-        <p>© 2024 Yuuki Ogawa. All rights reserved.</p>
+        <p>© 2026 Yuuki Ogawa. All rights reserved.</p>
         <p>Tokyo, Japan</p>
       </div>
     </section>
