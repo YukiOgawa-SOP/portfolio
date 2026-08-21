@@ -40,6 +40,7 @@ const MINOR_IDS = [
   "38292ccd-859a-819f-90ea-ea0cb9febb22", // HEYMA & HARLEM 29th Event
   "38292ccd-859a-8170-b04a-dfbca305ad3a", // DIMENSION & IYASAKA
   "38292ccd-859a-816f-b032-feab9b33077d", // 甲田まひる HOMEPARTY VJ
+  "3c392ccd-859a-81d5-9ea9-c78ce686fad9", // ICHIRO「Happy」
 ];
 
 // サムネが非16:9で他と同じcoverだと見切れる実績だけcontain表示にする
