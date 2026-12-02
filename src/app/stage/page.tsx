@@ -31,9 +31,9 @@ export const metadata: Metadata = {
 
 // POP YOURS 2026 のみを大規模フェス枠として扱う（本人指定）
 const MAJOR_IDS = [
+  "42292ccd-859a-81eb-81ae-cbc638bff031", // POPYOURS GOLDENAGE
   "38a92ccd-859a-80b2-b99a-d6429dd94590", // POPYOURS MIKADO
   "38a92ccd-859a-8055-b412-c6605be796fc", // POPYOURS「I LOVE WAKA」Stage
-  "42292ccd-859a-81eb-81ae-cbc638bff031", // POPYOURS GOLDENAGE
   "42292ccd-859a-811c-9fc7-d9e69b1cb1e8", // (sic )boy blacknails
 ];
 
