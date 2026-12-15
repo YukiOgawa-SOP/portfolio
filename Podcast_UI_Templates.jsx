@@ -526,8 +526,8 @@
 
         c.t = 0.8;
         mark(c, "①デスクトップ");
-        clickIcon(c, "browser", false);
-        var win = openWindow(c, { title: "ブラウザ", x: 160, y: 60, w: 1600, h: 960, bg: C_BG });
+        clickIcon(c, "youtube", false);
+        var win = openWindow(c, { title: "YouTube", x: 160, y: 60, w: 1600, h: 960, bg: C_BG });
         var pc = win.pre;
         mark(c, "②ブラウザ表示");
 
