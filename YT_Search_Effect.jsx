@@ -200,7 +200,8 @@
     function typing(l, n, t0, dur) {
         var an = l.property("ADBE Text Properties").property("ADBE Text Animators").addProperty("ADBE Text Animator");
         an.property("ADBE Text Animator Properties").addProperty("ADBE Text Opacity").setValue(0);
-        var sel = an.property("ADBE Text Selectors").property(1);
+        var sels = an.property("ADBE Text Selectors");
+        var sel = (sels.numProperties > 0) ? sels.property(1) : sels.addProperty("ADBE Text Selector");
         var i;
         for (i = 1; i <= sel.numProperties; i++) {
             var pp = sel.property(i);
