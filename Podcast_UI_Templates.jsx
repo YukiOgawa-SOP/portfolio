@@ -42,9 +42,22 @@
     var TARGET_INDEX = 4;                                     // 1始まり（1=1番目）
     var DESKTOP_FOLDERS = ["写真", "ドキュメント"];           // デスクトップの他2つのフォルダ名（FOLDER_NAMEは真ん中に表示）
 
-    var CURSOR_IMAGE  = "D:\\素材\\THEHARVEST LOGO\\png\\2-3.png";   // カーソル画像（見つからなければ図形カーソル）
+    // --- 画像素材（パスが見つからない項目は図形で代用） ---
+    var IMG_DIR       = "E:\\Podcast\\Grahpics\\";
+    var CURSOR_IMAGE  = IMG_DIR + "mouse.png";
+    var ICON_IMAGES   = { browser: IMG_DIR + "IE.png", folder: IMG_DIR + "folder.png",
+                          youtube: IMG_DIR + "youtube.png", instagram: IMG_DIR + "instagram.png" };
+    var WINDOW_IMAGE  = IMG_DIR + "window.png";
     var CURSOR_HEIGHT = 48;                                   // 画面上のカーソルの高さ(px)
     var CURSOR_TIP    = [0, 0];                               // 画像内のクリック位置（左上からのpx）
+    var ICON_SIZE     = 96;                                   // アイコン画像の長辺(px)
+    var SHOW_ICON_LABELS = true;                              // アイコン下の名前表示
+    var SHOW_TASKBAR  = false;                                // XP風タスクバー（背景は透明のまま）
+    var TITLE_H       = 44;                                   // ウィンドウ上部（タイトルバー）の高さ(px)
+    var CLOSE_OFFSET  = [30, 22];                             // ×ボタン位置（右端から, 上端から）(px)
+    var WINDOW_IMAGE_ON_TOP = true;                           // true: 枠画像を内容の手前に重ねる / false: 内容の奥に敷く
+    var WINDOW_TITLE_TEXT   = true;                           // 枠画像の上にウィンドウ名を文字で描く
+    var ALPHA_OUTPUT  = true;                                 // true: ProRes 4444（透過あり） / false: ProRes 422
 
     // ============================================================
     //  詳細設定
@@ -62,7 +75,7 @@
     var C_TXT = "#FFFFFF", C_SUB = "#AAAAAA", C_BLUE = "#3EA6FF", C_RED = "#FF0000", C_YEL = "#F2C230";
     var TH_COL = ["#2B3A67", "#6B2D5C", "#1F6F5C", "#8A4B2A", "#3B3B8F", "#5C6B2D", "#7A3B3B", "#2D5C6B"];
 
-    var FOLDER = null, PH_VIDEO = null, PH_PHOTO = null, CURSOR_ITEM = null;
+    var FOLDER = null, PH_VIDEO = null, PH_PHOTO = null, CURSOR_ITEM = null, ICON_ITEMS = {}, WINDOW_ITEM = null;
 
     // ============================================================
     //  基本ヘルパー
@@ -309,7 +322,7 @@
         c.path.push([c.t, x, y]);
         c.x = x; c.y = y;
     }
-    function mg(c, win, lx, ly, d) { moveTo(c, win.x + lx, win.y + 44 + ly, d); }
+    function mg(c, win, lx, ly, d) { moveTo(c, win.x + lx, win.y + TITLE_H + ly, d); }
     function click(c) {
         c.ripples.push(ripple(c.comp, "クリック波紋", c.x, c.y, c.t));
         c.clicks.push(c.t);
@@ -383,6 +396,16 @@
 
     function drawIcon(comp, kind, x, y) {
         var l;
+        if (ICON_ITEMS[kind]) {
+            var it = ICON_ITEMS[kind];
+            l = comp.layers.add(it);
+            l.name = "アイコン_" + kind;
+            l.startTime = 0;
+            POS(l).setValue([x, y]);
+            var sc = ICON_SIZE / Math.max(it.width, it.height) * 100;
+            SCL(l).setValue([sc, sc, 100]);
+            return;
+        }
         if (kind == "browser") {
             addText(comp, "アイコン_ブラウザ", "e", 92, "#1F6FD8", x, y + 24, CENTER, true);
             var rb = shapeBase(comp, "アイコン_ブラウザ_輪", x, y);
@@ -415,22 +438,6 @@
 
     function buildDesktop(c) {
         var comp = c.comp, i;
-        var sky = comp.layers.addSolid(hex("#3A6FD0"), "壁紙_空", W, H, 1, LONG);
-        POS(sky).setValue([W / 2, H / 2]);
-        try {
-            var rp = sky.property("ADBE Effect Parade").addProperty("ADBE Ramp");
-            rp.property("ADBE Ramp-0001").setValue([0, 0]);
-            rp.property("ADBE Ramp-0002").setValue(rgba("#1F58C8"));
-            rp.property("ADBE Ramp-0003").setValue([0, H * 0.66]);
-            rp.property("ADBE Ramp-0004").setValue(rgba("#A9D0F5"));
-        } catch (e) {}
-        var clouds = [[1500, 200, 700, 150], [1720, 270, 520, 110], [1280, 340, 620, 100],
-                      [420, 170, 560, 110], [300, 270, 420, 80], [900, 120, 420, 70]];
-        for (i = 0; i < clouds.length; i++) blob(comp, "壁紙_雲" + (i + 1), clouds[i][0], clouds[i][1], clouds[i][2], clouds[i][3], "#FFFFFF", 85, 40);
-        blob(comp, "壁紙_丘", 900, 1400, 4800, 1500, "#4E9F24", 100, 6);
-        blob(comp, "壁紙_丘ハイライト", 500, 1330, 3000, 900, "#79C63A", 85, 80);
-        blob(comp, "壁紙_丘の影", 1900, 1300, 2400, 1000, "#2F7A1A", 70, 60);
-
         var defs = [["browser", "ブラウザ"], ["memo", "メモ"], ["folderA", DESKTOP_FOLDERS[0] || "フォルダ"],
                     ["folder", FOLDER_NAME], ["folderC", DESKTOP_FOLDERS[1] || "フォルダ"],
                     ["youtube", "YouTube"], ["instagram", "Instagram"]];
@@ -438,9 +445,10 @@
             var k = defs[i][0], x = 90, y = 100 + i * 135;
             c.icons[k] = { x: x, y: y };
             drawIcon(comp, k.indexOf("folder") == 0 ? "folder" : k, x, y);
-            iconLabel(comp, defs[i][1], x, y + 68);
+            if (SHOW_ICON_LABELS) iconLabel(comp, defs[i][1], x, y + 68);
         }
 
+        if (!SHOW_TASKBAR) return;
         rrect(comp, "タスクバー", W, 48, 0, "#245EDC", W / 2, H - 24);
         rrect(comp, "タスクバー_光沢", W, 4, 0, "#5C9BF5", W / 2, H - 46);
         rrect(comp, "スタートボタン", 170, 48, 14, "#3C9A3A", 85, H - 24);
@@ -471,34 +479,51 @@
         TR(w.nul, "ADBE Anchor Point").setValue([w.cx, w.cy]);
         POS(w.nul).setValue([w.cx, w.cy]);
 
-        var e = w.entries, bx = o.x + o.w - 30, by = o.y + 22;
-        e.push(rrect(comp, "ウィンドウ枠_" + o.title, o.w, o.h, 8, "#0831D9", w.cx, w.cy));
-        e.push(rrect(comp, "タイトルバー", o.w, 44, 8, "#0A58E6", w.cx, o.y + 22));
-        e.push(rrect(comp, "タイトルバー下地", o.w, 22, 0, "#0A58E6", w.cx, o.y + 33));
-        e.push(rrect(comp, "タイトルバー_光沢", o.w - 8, 14, 6, "#6FA8FF", w.cx, o.y + 11, null, 0, 55));
-        e.push(addText(comp, "ウィンドウタイトル影", o.title, 20, "#0A2A8A", o.x + 21, o.y + 30, null, true));
-        e.push(addText(comp, "ウィンドウタイトル", o.title, 20, "#FFFFFF", o.x + 20, o.y + 29, null, true));
-        e.push(rrect(comp, "最小化ボタン", 32, 30, 5, "#2F6FE8", bx - 76, by, "#FFFFFF", 2));
-        e.push(lineIcon(comp, "最小化アイコン", bx - 76, by, [[-7, 6, 7, 6]], "#FFFFFF", 3));
-        e.push(rrect(comp, "最大化ボタン", 32, 30, 5, "#2F6FE8", bx - 38, by, "#FFFFFF", 2));
-        e.push(lineIcon(comp, "最大化アイコン", bx - 38, by, [[-7, -7, 7, -7], [7, -7, 7, 7], [7, 7, -7, 7], [-7, 7, -7, -7]], "#FFFFFF", 2));
-        w.closeBtn = rrect(comp, "×ボタン", 32, 30, 5, "#E04A2C", bx, by, "#FFFFFF", 2);
-        e.push(w.closeBtn);
-        e.push(lineIcon(comp, "×アイコン", bx, by, [[-7, -7, 7, 7], [-7, 7, 7, -7]], "#FFFFFF", 3));
+        var e = w.entries, bx = o.x + o.w - CLOSE_OFFSET[0], by = o.y + CLOSE_OFFSET[1];
+        var useImg = !!WINDOW_ITEM;
+        if (!useImg) {
+            e.push(rrect(comp, "ウィンドウ枠_" + o.title, o.w, o.h, 8, "#0831D9", w.cx, w.cy));
+            e.push(rrect(comp, "タイトルバー", o.w, 44, 8, "#0A58E6", w.cx, o.y + 22));
+            e.push(rrect(comp, "タイトルバー下地", o.w, 22, 0, "#0A58E6", w.cx, o.y + 33));
+            e.push(rrect(comp, "タイトルバー_光沢", o.w - 8, 14, 6, "#6FA8FF", w.cx, o.y + 11, null, 0, 55));
+            e.push(addText(comp, "ウィンドウタイトル影", o.title, 20, "#0A2A8A", o.x + 21, o.y + 30, null, true));
+            e.push(addText(comp, "ウィンドウタイトル", o.title, 20, "#FFFFFF", o.x + 20, o.y + 29, null, true));
+            e.push(rrect(comp, "最小化ボタン", 32, 30, 5, "#2F6FE8", bx - 76, by, "#FFFFFF", 2));
+            e.push(lineIcon(comp, "最小化アイコン", bx - 76, by, [[-7, 6, 7, 6]], "#FFFFFF", 3));
+            e.push(rrect(comp, "最大化ボタン", 32, 30, 5, "#2F6FE8", bx - 38, by, "#FFFFFF", 2));
+            e.push(lineIcon(comp, "最大化アイコン", bx - 38, by, [[-7, -7, 7, -7], [7, -7, 7, 7], [7, 7, -7, 7], [-7, 7, -7, -7]], "#FFFFFF", 2));
+            w.closeBtn = rrect(comp, "×ボタン", 32, 30, 5, "#E04A2C", bx, by, "#FFFFFF", 2);
+            e.push(w.closeBtn);
+            e.push(lineIcon(comp, "×アイコン", bx, by, [[-7, -7, 7, 7], [-7, 7, 7, -7]], "#FFFFFF", 3));
+        }
 
-        var ch = o.h - 44;
+        var ch = o.h - TITLE_H;
         w.pre = app.project.items.addComp(o.title + "_内容", o.w, ch, 1, LONG, FPS);
         w.pre.parentFolder = FOLDER;
         var pbg = w.pre.layers.addSolid(hex(o.bg || "#121212"), "内容背景", o.w, ch, 1, LONG);
         POS(pbg).setValue([o.w / 2, ch / 2]);
         w.preLayer = comp.layers.add(w.pre);
         w.preLayer.name = "内容_" + o.title + "（スクショ差し替え可）";
-        POS(w.preLayer).setValue([w.cx, o.y + 44 + ch / 2]);
+        POS(w.preLayer).setValue([w.cx, o.y + TITLE_H + ch / 2]);
         w.preLayer.startTime = 0;
         e.push(w.preLayer);
-        e.push(rrect(comp, "ウィンドウ枠_左", 4, ch, 0, "#0831D9", o.x + 2, o.y + 44 + ch / 2));
-        e.push(rrect(comp, "ウィンドウ枠_右", 4, ch, 0, "#0831D9", o.x + o.w - 2, o.y + 44 + ch / 2));
-        e.push(rrect(comp, "ウィンドウ枠_下", o.w, 4, 0, "#0831D9", w.cx, o.y + o.h - 2));
+        if (useImg) {
+            var wl = comp.layers.add(WINDOW_ITEM);
+            wl.name = "ウィンドウ枠画像_" + o.title;
+            wl.startTime = 0;
+            POS(wl).setValue([w.cx, w.cy]);
+            SCL(wl).setValue([o.w / WINDOW_ITEM.width * 100, o.h / WINDOW_ITEM.height * 100, 100]);
+            if (!WINDOW_IMAGE_ON_TOP) wl.moveAfter(w.preLayer);
+            e.push(wl);
+            if (WINDOW_TITLE_TEXT) {
+                e.push(addText(comp, "ウィンドウタイトル影", o.title, 20, "#000000", o.x + 21, by + 8, null, true));
+                e.push(addText(comp, "ウィンドウタイトル", o.title, 20, "#FFFFFF", o.x + 20, by + 7, null, true));
+            }
+        } else {
+            e.push(rrect(comp, "ウィンドウ枠_左", 4, ch, 0, "#0831D9", o.x + 2, o.y + TITLE_H + ch / 2));
+            e.push(rrect(comp, "ウィンドウ枠_右", 4, ch, 0, "#0831D9", o.x + o.w - 2, o.y + TITLE_H + ch / 2));
+            e.push(rrect(comp, "ウィンドウ枠_下", o.w, 4, 0, "#0831D9", w.cx, o.y + o.h - 2));
+        }
 
         for (i = 0; i < e.length; i++) e[i].parent = w.nul;
         w.tOpen = c.t;
@@ -531,10 +556,13 @@
 
     function closeWindow(c, w) {
         mark(c, "×クリック→ウィンドウを閉じる");
-        moveTo(c, w.x + w.w - 30, w.y + 22, 0.7);
-        var th = c.t, fc = getFillColor(w.closeBtn);
-        key(fc, th - 0.01, rgba("#E04A2C"));
-        key(fc, th + 0.1, rgba("#FF8060"));
+        moveTo(c, w.x + w.w - CLOSE_OFFSET[0], w.y + CLOSE_OFFSET[1], 0.7);
+        var th = c.t;
+        if (w.closeBtn) {
+            var fc = getFillColor(w.closeBtn);
+            key(fc, th - 0.01, rgba("#E04A2C"));
+            key(fc, th + 0.1, rgba("#FF8060"));
+        }
         click(c);
         c.t += 0.1;
         closeWindowAt(c, w, c.t);
@@ -1022,10 +1050,12 @@
             var om = rqi.outputModule(1);
             var tpl = null, names = om.templates;
             for (j = 0; j < names.length; j++) {
-                if (/ProRes\s*422/i.test(names[j]) && !/HQ|LT|Proxy/i.test(names[j])) { tpl = names[j]; break; }
+                if (ALPHA_OUTPUT ? (/ProRes\s*4444/i.test(names[j]) && !/XQ/i.test(names[j]))
+                                 : (/ProRes\s*422/i.test(names[j]) && !/HQ|LT|Proxy/i.test(names[j]))) { tpl = names[j]; break; }
             }
             if (tpl) om.applyTemplate(tpl);
-            else if (msg.indexOf("ProRes") < 0) msg += "\n※ ProRes 422 の出力テンプレートが見つかりません。レンダーキューで手動指定してください。";
+            else if (msg.indexOf("ProRes") < 0) msg += "\n※ ProRes " + (ALPHA_OUTPUT ? "4444" : "422") + " の出力テンプレートが見つかりません。レンダーキューで手動指定してください。";
+            if (ALPHA_OUTPUT) { try { om.setSettings({ "Channels": "RGB + Alpha" }); } catch (e5) {} }
             var offs = [false, "Off", 0], ok = false;
             for (j = 0; j < offs.length && !ok; j++) {
                 try {
@@ -1042,15 +1072,24 @@
     function run() {
         FOLDER = app.project.items.addFolder("PodcastUI_素材");
         var made = [], info = "", cmsg = "";
-        if (CURSOR_IMAGE) {
+        var miss = [];
+        function imp(path, label) {
+            if (!path) return null;
             try {
-                var cf = new File(CURSOR_IMAGE.replace(/\\/g, "/"));
-                if (cf.exists) {
-                    CURSOR_ITEM = app.project.importFile(new ImportOptions(cf));
-                    CURSOR_ITEM.parentFolder = FOLDER;
-                } else cmsg = "\n※ カーソル画像が見つかりません（図形カーソルで代用）: " + CURSOR_IMAGE;
-            } catch (ce) { cmsg = "\n※ カーソル画像を読み込めませんでした（図形カーソルで代用）"; }
+                var f = new File(path.replace(/\\/g, "/"));
+                if (f.exists) {
+                    var it = app.project.importFile(new ImportOptions(f));
+                    it.parentFolder = FOLDER;
+                    return it;
+                }
+            } catch (ie) {}
+            miss.push(label);
+            return null;
         }
+        CURSOR_ITEM = imp(CURSOR_IMAGE, "カーソル");
+        WINDOW_ITEM = imp(WINDOW_IMAGE, "ウィンドウ枠");
+        for (var ik in ICON_IMAGES) { var itm = imp(ICON_IMAGES[ik], "アイコン(" + ik + ")"); if (itm) ICON_ITEMS[ik] = itm; }
+        if (miss.length) cmsg = "\n※ 画像が見つからず図形で代用: " + miss.join("、");
         if (BUILD.YouTube) PH_VIDEO = makePlaceholder("VIDEO_PLACEHOLDER", 1280, 720, 30, "このプリコンポを動画に差し替えてください");
         if (BUILD.Photo) PH_PHOTO = makePlaceholder("PHOTO_PLACEHOLDER", 1920, 1036, 30, "このプリコンポを写真・動画に差し替えてください");
         if (BUILD.YouTube) made.push(buildYouTube());
