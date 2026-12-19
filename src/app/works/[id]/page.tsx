@@ -2,7 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import BackButton from "@/components/BackButton";
-import { MediaItem, parseDescription } from "@/components/Media";
+import { MediaGallery, parseDescription } from "@/components/Media";
 import { getWork } from "@/lib/notion";
 
 export const revalidate = 60;
@@ -150,11 +150,7 @@ export default async function WorkDetailPage({
           {work.media.length > 0 && (
             <div>
               <h3 className="text-xs tracking-widest text-[#555] uppercase mb-3">メディア</h3>
-              <div className="space-y-4">
-                {work.media.map((m, i) => (
-                  <MediaItem key={i} url={m.url} label={m.label} />
-                ))}
-              </div>
+              <MediaGallery media={work.media} />
             </div>
           )}
 

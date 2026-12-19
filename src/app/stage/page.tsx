@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
-import { MediaItem, parseDescription } from "@/components/Media";
+import { MediaGallery, parseDescription } from "@/components/Media";
 import { getVJWorks } from "@/lib/notion";
 import { Work } from "@/types";
 
@@ -92,32 +92,7 @@ function FeaturedWork({ work }: { work: Work }) {
           </p>
         )}
 
-        {work.media.some((m) => m.label) ? (
-          <div className="space-y-6">
-            {work.media.map((m, i) => (
-              <MediaItem key={i} url={m.url} label={m.label} />
-            ))}
-          </div>
-        ) : (
-          <>
-            {work.media.length > 0 && <MediaItem url={work.media[0].url} />}
-            {work.media.length > 1 && (
-              <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
-                {work.media.slice(1).map((m, i) => (
-                  <a
-                    key={m.url}
-                    href={m.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-purple-400 hover:text-purple-300 underline underline-offset-2"
-                  >
-                    映像{i + 2}
-                  </a>
-                ))}
-              </div>
-            )}
-          </>
-        )}
+        <MediaGallery media={work.media} />
 
         {work.credits.filter((c) => c.role !== "Team").length > 0 && (
           <dl className="space-y-1.5 text-sm pt-4 border-t border-[#1c1c1c]">
