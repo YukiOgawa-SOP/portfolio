@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
-import { MediaGallery, parseDescription } from "@/components/Media";
+import { parseDescription } from "@/components/Media";
+import { MediaGallery } from "@/components/MediaGallery";
 import { getVJWorks } from "@/lib/notion";
 import { Work } from "@/types";
 

@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-function getYouTubeId(url: string): string | null {
+export function getYouTubeId(url: string): string | null {
   const m =
     url.match(/youtube\.com\/watch\?v=([^&]+)/) ??
     url.match(/youtu\.be\/([^?]+)/) ??
@@ -107,30 +107,6 @@ export function MediaItem({ url, label }: { url: string; label?: string | null }
         <p className="text-xs tracking-widest text-[#888] uppercase mb-2">{label}</p>
       )}
       {embed}
-    </div>
-  );
-}
-
-export function MediaGallery({ media }: { media: { url: string; label: string | null }[] }) {
-  if (media.length === 0) return null;
-  return (
-    <div className="space-y-4">
-      <MediaItem url={media[0].url} label={media[0].label} />
-      {media.length > 1 && (
-        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
-          {media.slice(1).map((m, i) => (
-            <a
-              key={m.url}
-              href={m.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-purple-400 hover:text-purple-300 underline underline-offset-2"
-            >
-              {m.label ?? `映像${i + 2}`}
-            </a>
-          ))}
-        </div>
-      )}
     </div>
   );
 }

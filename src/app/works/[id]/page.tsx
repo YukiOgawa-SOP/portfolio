@@ -2,7 +2,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import BackButton from "@/components/BackButton";
-import { MediaGallery, parseDescription } from "@/components/Media";
+import { parseDescription } from "@/components/Media";
+import { MediaGallery } from "@/components/MediaGallery";
 import { getWork } from "@/lib/notion";
 
 export const revalidate = 60;
